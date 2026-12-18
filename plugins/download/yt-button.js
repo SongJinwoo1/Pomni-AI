@@ -14,7 +14,7 @@ const handler = async (m, { conn, text }) => {
             { name: "quick_reply", params: { display_text: "🎬 ╎ تـحـمـيـل فـيـديـو", id: `.يوتيوب ${url}` } }
         ],
         mentions: [m.sender],
-        newsletter: { name: "𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️", jid: "120363225356834044@newsletter" },
+        newsletter: { name: "✧ Shiro ｜ シロ ✧", jid: global.shiroChannelJid },
         interactiveConfig: { buttons_limits: 10, list_title: "Sherlock Holmes 🔎", button_title: "Sherlock Holmes 🔎", canonical_url: url }
     }, m);
 };

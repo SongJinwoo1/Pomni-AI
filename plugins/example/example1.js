@@ -1,5 +1,5 @@
 /* 
-by: VA ~ VENOM
+by: Sherlock Holmes
 */
 
 const example = async (m, { conn }) => {
@@ -13,8 +13,8 @@ conn.msgUrl(m.chat,
     big: true,
     mentions: ['201234567890@s.whatsapp.net', '201111111111@s.whatsapp.net'],
     newsletter: {
-      name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-      jid: '120363225356834044@newsletter'
+      name: '✧ Shiro ｜ シロ ✧',
+      jid: global.shiroChannelJid
     }
   },
   m

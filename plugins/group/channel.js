@@ -34,7 +34,7 @@ const handler = async (m, { conn, text }) => {
     await conn.sendButton(m.chat, {
       imageUrl: img,
       bodyText: msg,
-      footerText: "VENi ~ VII7",
+      footerText: "𝓢𝓱𝓮𝓻𝓵𝓸𝓬𝓴 𝓗𝓸𝓵𝓶𝓮𝓼",
       buttons: [
         {
           name: "cta_copy",
