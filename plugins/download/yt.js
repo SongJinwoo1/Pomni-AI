@@ -28,15 +28,15 @@ const handler = async (m, { conn, command, text }) => {
       isForwarded: true,
       forwardingScore: 1,
       forwardedNewsletterMessageInfo: {
-        newsletterJid: '120363225356834044@newsletter',
-        newsletterName: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
+        newsletterJid: global.shiroChannelJid,
+        newsletterName: '✧ Shiro ｜ シロ ✧',
         serverMessageId: 0
       },
       externalAdReply: {
         title: res.title,
         body: res.channel,
         thumbnailUrl: res.thumbnail,
-        sourceUrl: '',
+        sourceUrl: 'https://whatsapp.com/channel/0029Vb9DPqf3QxS08Wafyt18',
         mediaType: 1,
         renderLargerThumbnail: true
       }

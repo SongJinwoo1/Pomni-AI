@@ -37,8 +37,8 @@ let handler = async (m, { conn, text, command }) => {
       ], 
       mentions: [m.sender],
       newsletter: {
-        name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-        jid: '120363225356834044@newsletter'
+        name: '✧ Shiro ｜ シロ ✧',
+        jid: global.shiroChannelJid
       },
     }, m)
   }
@@ -70,8 +70,8 @@ let handler = async (m, { conn, text, command }) => {
       ],
       mentions: [m.sender],
       newsletter: {
-        name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-        jid: '120363225356834044@newsletter'
+        name: '✧ Shiro ｜ シロ ✧',
+        jid: global.shiroChannelJid
       },
     }, m)
   }
@@ -106,8 +106,8 @@ let handler = async (m, { conn, text, command }) => {
       ],
       mentions: [m.sender],
       newsletter: {
-        name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-        jid: '120363225356834044@newsletter'
+        name: '✧ Shiro ｜ シロ ✧',
+        jid: global.shiroChannelJid
       },
     }, m)
   }
@@ -127,8 +127,8 @@ let handler = async (m, { conn, text, command }) => {
   ], 
   mentions: [m.sender],
   newsletter: {
-      name: '𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️',
-      jid: '120363225356834044@newsletter'
+      name: '✧ Shiro ｜ シロ ✧',
+      jid: global.shiroChannelJid
     },
 }, m)
   }

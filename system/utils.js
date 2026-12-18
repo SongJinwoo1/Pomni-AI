@@ -17,8 +17,8 @@ if (!fs.existsSync(tmp)) fs.mkdirSync(tmp, { recursive: true });
 
 const createSticker = async (buffer, options = {}) => {
   const sticker = new Sticker(buffer, {
-    pack: options.pack || 'ڤـ ـ VA ـ ـا',
-    author: options.author || 'VA',
+    pack: options.pack || '𝓢𝓱𝓮𝓻𝓵𝓸𝓬𝓴 𝓗𝓸𝓵𝓶𝓮𝓼',
+    author: options.author || 'Sherlock Holmes',
     type: "full",
     quality: options.mime === "image/jpg" ? 100 : 10
   });

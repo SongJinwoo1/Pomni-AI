@@ -3,20 +3,15 @@ import { group, access } from "./system/control.js";
 import UltraDB from "./system/UltraDB.js";
 import sub from './sub.js';
 
+const botPhoneNumber = process.env.BOT_PHONE_NUMBER?.replace(/^\+/, '') || '';
+
 /* =========== Client ========== */
 const client = new Client({
-  phoneNumber: '20123456789', // Bot number
+  phoneNumber: botPhoneNumber,
   prefix: [".", "/", "!"],
   fromMe: false, 
   owners: [
-  // Owner 1
-    { name: "VA", lid: "247579682029763@lid", jid: "972569311531@s.whatsapp.net" },
-  // Owner 2
-    { name: "emam", lid: "221307316789354@lid", jid: "201144480436@s.whatsapp.net" },
-  // Owner 3
-    { name: "Sukuna", jid: "201033024135@s.whatsapp.net", lid: "50414477168824@lid" },
-  // Owner 4 
-   { name: "عمورتي", jid: "201050079089@s.whatsapp.net", lid: "51664513925368@lid" }
+    ...(botPhoneNumber ? [{ name: "Sherlock Holmes", lid: "", jid: `${botPhoneNumber}@s.whatsapp.net` }] : [])
   ],
   settings: { noWelcome: false },
   commandsPath: './plugins'
@@ -33,23 +28,39 @@ if (!global.db) {
 /* =========== Config ========== */
 const { config } = client;
 config.info = { 
-  nameBot: "♡ 𝙋𝙊𝙈𝙉𝙄 🎪 〈", 
-  nameChannel: "𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️", 
-  idChannel: "120363225356834044@newsletter",
+  nameBot: "𝓢𝓱𝓮𝓻𝓵𝓸𝓬𝓴 𝓗𝓸𝓵𝓶𝓮𝓼",
+  nameChannel: "✧ Shiro ｜ シロ ✧",
+  idChannel: "",
   urls: {
-    repo: "https://github.com/deveni0/Pomni-AI",
+    repo: "https://github.com/SongJinwoo1/Pomni-AI",
     api: "https://emam-api.web.id",
-    channel: "https://whatsapp.com/channel/0029VaQim2bAu3aPsRVaDq3v"
+    channel: "https://whatsapp.com/channel/0029Vb9DPqf3QxS08Wafyt18"
   },
   copyright: { 
-    pack: 'ڤـ ـ VA ـ ـا', 
-    author: 'VA'
+    pack: '𝓢𝓱𝓮𝓻𝓵𝓸𝓬𝓴 𝓗𝓸𝓵𝓶𝓮𝓼',
+    author: 'Sherlock Holmes'
   },
   images: [
     "https://i.pinimg.com/originals/11/26/97/11269786cdb625c60213212aa66273a9.png",
     "https://i.pinimg.com/originals/e2/21/20/e221203f319df949ee65585a657501a2.jpg",
     "https://i.pinimg.com/originals/bb/77/0f/bb770fad66a634a6b3bf93e9c00bf4e5.jpg"
   ]
+};
+
+global.shiroChannelJid = undefined;
+config.onConnected = async () => {
+  const inviteCode = config.info.urls.channel.split('/').filter(Boolean).at(-1);
+  try {
+    if (!inviteCode || !client.sock?.newsletterMetadata) {
+      throw new Error("WhatsApp channel metadata lookup is unavailable");
+    }
+    const channel = await client.sock.newsletterMetadata("invite", inviteCode);
+    if (!channel?.id) throw new Error("WhatsApp channel metadata did not include an ID");
+    global.shiroChannelJid = channel.id;
+    config.info.idChannel = channel.id;
+  } catch (error) {
+    console.error("Failed to resolve the WhatsApp channel:", error);
+  }
 };
 
 /* =========== Start ========== */
