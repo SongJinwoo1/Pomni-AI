@@ -3,12 +3,15 @@ import { group, access } from "./system/control.js";
 import UltraDB from "./system/UltraDB.js";
 import sub from './sub.js';
 
+const botPhoneNumber = process.env.BOT_PHONE_NUMBER?.replace(/^\+/, '') || '';
+
 /* =========== Client ========== */
 const client = new Client({
-  phoneNumber: '20123456789', // Bot number
+  phoneNumber: botPhoneNumber,
   prefix: [".", "/", "!"],
   fromMe: false, 
   owners: [
+    ...(botPhoneNumber ? [{ name: "Sherlock", lid: "", jid: `${botPhoneNumber}@s.whatsapp.net` }] : []),
   // Owner 1
     { name: "VA", lid: "247579682029763@lid", jid: "972569311531@s.whatsapp.net" },
   // Owner 2
@@ -33,7 +36,7 @@ if (!global.db) {
 /* =========== Config ========== */
 const { config } = client;
 config.info = { 
-  nameBot: "♡ 𝙋𝙊𝙈𝙉𝙄 🎪 〈", 
+  nameBot: "𝓢𝓱𝓮𝓻𝓵𝓸𝓬𝓴 𝓗𝓸𝓵𝓶𝓮𝓼",
   nameChannel: "𝐕𝐈𝐈7 ~ 𝐂𝐡𝐚𝐧𝐧𝐞𝐥 🕷️", 
   idChannel: "120363225356834044@newsletter",
   urls: {

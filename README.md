@@ -1,4 +1,4 @@
-# ✨ Pomni AI- WhatsApp Bot
+# 🔎 Sherlock Holmes- WhatsApp Bot
 
 <div align="center">
   <img src="https://i.pinimg.com/originals/e2/21/20/e221203f319df949ee65585a657501a2.jpg" alt="IMAGE" width="500"/>
@@ -46,6 +46,13 @@ npm start
 
 # 🌐 Hosting 
 
+## TeraMix
+
+- Select **Node.js 22**.
+- Add the environment variable `BOT_PHONE_NUMBER` with your WhatsApp number in international format (digits only; omit `+`). This number is also added as a bot owner.
+- Set the install command to `npm install` and the start command to `npm start`.
+- Keep the bot's files/session data persistent so it does not need to be linked again after a restart.
+
 ## Cavirox Hosting 
 
 <div align="center">
@@ -80,6 +87,6 @@ npm start
 
 **Made with ❤️ by [VENi Owner](https://github.com/deveni0)**
 
-**© 2026 Pomni AI- All Rights Reserved**
+**© 2026 Sherlock Holmes- All Rights Reserved**
 
 </div>
